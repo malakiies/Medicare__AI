@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: medicare-ai
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/medicare_db}
+    username: ${DB_USER:medicare}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      # Développement local. En production : Flyway + ddl-auto: validate.
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 256KB
+      max-request-size: 300KB
+
+  ai:
+    openai:
+      # Valeur par défaut : l'application démarre sans clé, les appels IA renvoient alors 503.
+      api-key: ${OPENAI_API_KEY:not-configured}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          temperature: 0.2
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: 3600000
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+  rate-limit:
+    login-per-minute: 10
+    ai-per-minute: 20
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    demo-password: ${DEMO_PASSWORD:}
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

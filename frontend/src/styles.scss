@@ -1,0 +1,102 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (primary: mat.$cyan-palette, tertiary: mat.$azure-palette),
+    typography: Manrope,
+    density: 0
+  ));
+  // Palette MediCare AI
+  --mat-sys-primary: #167d83;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-error: #dc3545;
+  --navy: #102b43;
+  --navy-2: #1b3d5c;
+  --teal: #167d83;
+  --teal-soft: #e5f2f2;
+  --bg: #f3f6fa;
+  --ink: #1c2b3a;
+  --muted: #6b7c8f;
+  --line: #e2e8f0;
+  --error: #dc3545;
+  --warn: #b7791f;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
+.icon { font-family: 'Material Symbols Rounded'; width: 1em; height: 1em; overflow: hidden; white-space: nowrap; font-feature-settings: 'liga'; font-size: 20px; line-height: 1; font-weight: normal; font-style: normal; display: inline-block; vertical-align: middle; }
+
+/* ---------- Pages & cartes ---------- */
+.page { padding: 28px 32px 48px; max-width: 1280px; margin: 0 auto; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.page-head h1 { font-size: 28px; font-weight: 800; color: var(--navy); }
+.page-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: 0 1px 2px rgba(16, 43, 67, .04); }
+.card h2 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+.grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 16px; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } .page { padding: 18px 16px 40px; } }
+.muted { color: var(--muted); }
+.error-text { color: var(--error); font-size: 13px; margin: 8px 0 0; }
+
+/* ---------- Boutons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; border-radius: 10px; padding: 9px 16px; font: 600 14px 'Manrope', sans-serif; cursor: pointer; transition: background .15s, box-shadow .15s; text-decoration: none; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: #11676c; }
+.btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg); }
+.btn-danger { background: #fff; color: var(--error); border-color: #f2c4c9; }
+.btn-danger:hover:not(:disabled) { background: #fdf0f1; }
+.btn-sm { padding: 5px 10px; font-size: 12.5px; border-radius: 8px; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* ---------- Tableaux ---------- */
+.table-wrap { overflow-x: auto; }
+table.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { text-align: left; font-weight: 600; font-size: 12.5px; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table td { padding: 12px; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
+.table tr:last-child td { border-bottom: none; }
+.table .actions { display: flex; gap: 6px; justify-content: flex-end; }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+
+/* ---------- Badges ---------- */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge.PENDING { background: #fdf3df; color: var(--warn); }
+.badge.CONFIRMED { background: var(--teal-soft); color: var(--teal); }
+.badge.COMPLETED { background: #e6edf5; color: #3b5470; }
+.badge.CANCELLED { background: #fbe6e8; color: var(--error); }
+.badge.ADMIN { background: #e6edf5; color: var(--navy); }
+.badge.DOCTOR { background: var(--teal-soft); color: var(--teal); }
+.badge.SECRETARY { background: #efe9f7; color: #6b4a9a; }
+.badge.off { background: #eceff3; color: var(--muted); }
+
+/* ---------- Formulaires ---------- */
+.toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.search { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; min-width: 260px; flex: 1; max-width: 420px; }
+.search input { border: 0; outline: 0; background: transparent; padding: 10px 0; font: 14px 'Manrope', sans-serif; width: 100%; color: var(--ink); }
+.search:focus-within { border-color: var(--teal); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-grid mat-form-field { width: 100%; }
+.field { display: block; margin-bottom: 16px; }
+.field span { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+.field input { width: 100%; border: 1px solid #cdd7e2; border-radius: 10px; padding: 11px 12px; font: 15px 'Manrope', sans-serif; background: #fff; color: var(--ink); }
+.field input:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+.field input.invalid { border-color: var(--error); }
+.field small { color: var(--error); font-size: 12px; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+mat-dialog-content { min-width: min(520px, 80vw); }
+.mat-mdc-dialog-container { --mdc-dialog-container-shape: 16px; }
