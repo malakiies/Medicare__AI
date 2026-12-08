@@ -19,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      # Les tests utilisent H2 et un service IA simulé : aucune clé OpenAI requise.
+      # Les tests utilisent H2 et un service IA simulé : aucun serveur Ollama requis.
       - name: Build and test backend
         run: mvn -B clean verify
 

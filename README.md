@@ -17,16 +17,28 @@ MediCare AI is a full-stack healthcare administration platform: patients, doctor
 
 ## Stack
 
-Angular 20 · Angular Material · Chart.js · Java 21 · Spring Boot 3.5 · Spring Security · Spring Data JPA · Spring AI 1.1 (OpenAI) · PostgreSQL 16 · Docker · GitHub Actions
+Angular 20 · Angular Material · Chart.js · Java 21 · Spring Boot 3.5 · Spring Security · Spring Data JPA · Spring AI 1.1 (Ollama local) · PostgreSQL 16 · Docker · GitHub Actions
 
 ## Quick start (Docker)
 
 ```bash
-cp .env.example .env     # puis renseigner DB_PASSWORD, JWT_SECRET, DEMO_PASSWORD (OPENAI_API_KEY pour l'IA)
+cp .env.example .env     # puis renseigner DB_PASSWORD, JWT_SECRET et DEMO_PASSWORD
 docker compose up --build -d
 ```
 
 If local PostgreSQL already uses port `5432`, set `POSTGRES_PORT=5433` in `.env` before starting Compose. The database remains available to the backend on the internal Docker network.
+
+The application starts without Ollama, but AI endpoints remain unavailable until Ollama is running and the configured model has been downloaded; see [Local AI with Ollama](#local-ai-with-ollama).
+
+## Local AI with Ollama
+
+Install Ollama for Windows from <https://ollama.com/download/windows>, launch it, and download the default model in PowerShell:
+
+```powershell
+ollama pull qwen3:4b
+```
+
+For Docker Compose on Windows or macOS, the backend connects to `http://host.docker.internal:11434` by default. For a backend launched directly on the host, use `OLLAMA_BASE_URL=http://localhost:11434`. Select another installed model with `OLLAMA_MODEL`. Ollama runs locally without an API key or provider usage charge; inference uses your machine's memory and CPU/GPU.
 
 Open <http://localhost:4200>. Demo accounts (password = `DEMO_PASSWORD`, otherwise printed once in the backend logs with `docker compose logs backend`):
 
@@ -46,6 +58,7 @@ $rng = [Security.Cryptography.RandomNumberGenerator]::Create(); $b = New-Object 
 
 ```powershell
 docker compose up -d postgres
+# démarrer Ollama et télécharger le modèle (ollama pull qwen3:4b)
 # charger .env dans la session PowerShell (voir le guide), puis :
 cd backend; mvn spring-boot:run          # ou .\mvnw.cmd si vous avez généré le wrapper : mvn wrapper:wrapper
 cd ../frontend; npm ci; npm start        # ng serve avec proxy vers :8080
@@ -71,7 +84,7 @@ cd frontend && npm run build
 
 ## Deployment
 
-Frontend on Vercel (`frontend/vercel.json`, replace the backend URL), backend on Render (Docker, root `backend`), PostgreSQL on Neon/Render. Before exposing a public demo: set `SWAGGER_ENABLED=false`, `CORS_ALLOWED_ORIGINS`, a strong `DEMO_PASSWORD` or `SEED_ENABLED=false`, and cap your OpenAI usage.
+Frontend on Vercel (`frontend/vercel.json`, replace the backend URL), backend on Render (Docker, root `backend`), PostgreSQL on Neon/Render. For deployment, provide a reachable Ollama server with the configured model. Before exposing a public demo: set `SWAGGER_ENABLED=false`, `CORS_ALLOWED_ORIGINS`, a strong `DEMO_PASSWORD` or `SEED_ENABLED=false`, and protect the Ollama endpoint.
 
 ## Author
 

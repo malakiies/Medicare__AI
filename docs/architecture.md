@@ -9,7 +9,7 @@ Architecture **monolithique modulaire** en trois tiers (présentation, logique m
 | Angular 20 (nginx) | Interface, guards de routes (confort UX uniquement) |
 | Spring Boot 3.5 | API REST, sécurité, règles métier, audit, appel à l'IA |
 | PostgreSQL 16 | Persistance |
-| OpenAI via Spring AI | Résumés, rappels, rapports (brouillons) |
+| Ollama local via Spring AI | Résumés, rappels, rapports (brouillons) |
 
 ## Sécurité
 
