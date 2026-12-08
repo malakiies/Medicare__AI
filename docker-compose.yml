@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: medicare
       POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD manquant dans .env}
     ports:
-      - "127.0.0.1:5432:5432"   # utile pour lancer le backend hors Docker
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"   # utile pour lancer le backend hors Docker
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:

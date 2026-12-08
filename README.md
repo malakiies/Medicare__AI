@@ -26,6 +26,8 @@ cp .env.example .env     # puis renseigner DB_PASSWORD, JWT_SECRET, DEMO_PASSWOR
 docker compose up --build -d
 ```
 
+If local PostgreSQL already uses port `5432`, set `POSTGRES_PORT=5433` in `.env` before starting Compose. The database remains available to the backend on the internal Docker network.
+
 Open <http://localhost:4200>. Demo accounts (password = `DEMO_PASSWORD`, otherwise printed once in the backend logs with `docker compose logs backend`):
 
 | Email | Role |
